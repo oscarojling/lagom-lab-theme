@@ -7,8 +7,15 @@
 
 <h1>{{ 'cart.title' | t }}</h1>
 {% if cart.item_count > 0 %}
-  <form action="{{ routes.cart_url }}" method="post">
+  <form action="{{ routes.cart_url }}" method="post" class="cart">
     <table>
+      <thead>
+        <tr>
+          <th colspan="2">Product</th>
+          <th>Quantity</th>
+          <th>Total</th>
+        </tr>
+      </thead>
       {% for item in cart.items %}
         <tr>
           <td>
@@ -32,17 +39,49 @@
         </tr>
       {% endfor %}
     </table>
+    <div class="cart__footer">
+      <p>Subtotal: {{ cart.total_price | money }}</p>
+      <p>Taxes and shipping calculated at checkout.</p>
 
-    <p>Subtotal: {{ cart.total_price | money }}</p>
-    <p>Taxes and shipping calculated at checkout.</p>
-
-    <button type="submit">Update cart</button>
-    <button type="submit" name="checkout">Check out</button>
+      <button type="submit">Update cart</button>
+      <button type="submit" name="checkout">Check out</button>
+    </div>
   </form>
 {% else %}
   <p>Your cart is empty.</p>
   <a href="{{ routes.all_products_collection_url }}">Continue shopping</a>
 {% endif %}
+
+{% stylesheet %}
+  .cart table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .cart th,
+  .cart td {
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid rgb(0 0 0 / 0.1);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .cart td:first-child {
+    width: 6rem;
+  }
+
+  .cart th:last-child,
+  .cart td:last-child {
+    text-align: right;
+  }
+
+  .cart__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
