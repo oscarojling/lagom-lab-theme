@@ -12,9 +12,11 @@
     "main": {
       "type": "hero",
       "settings": {}
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {}
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["main", "featured"]
 }

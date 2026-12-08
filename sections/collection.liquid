@@ -10,27 +10,7 @@
 <div class="collection-products">
   {% paginate collection.products by 20 %}
     {% for product in collection.products %}
-      <a href="{{ product.url }}" class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <h2 class="collection-product__title">{{ product.title | escape }}</h2>
-          <p>
-            {% if product.price_varies %}From {% endif -%}
-            {{- product.price | money }}
-          </p>
-          {% unless product.available %}
-            <p>Sold out</p>
-          {% endunless %}
-        </div>
-      </a>
+      {% render 'product-card', product: product %}
     {% endfor %}
 
     {{ paginate | default_pagination }}
@@ -42,15 +22,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 2rem 1rem;
-  }
-
-  .collection-product {
-    display: block;
-    text-decoration: none;
-  }
-
-  .collection-product__title {
-    font-size: 1rem;
   }
 {% endstylesheet %}
 
