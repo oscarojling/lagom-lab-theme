@@ -1,9 +1,4 @@
-{% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
-{% endcomment %}
+{% assign current_variant = product.selected_or_first_available_variant %}
 
 <div class="product-images">
   {% for image in product.images %}
@@ -13,13 +8,12 @@
 
 <div class="product-info">
   <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
+  <p>{{ current_variant.price | money }}</p>
+  <div>{{ product.description }}</div>
 </div>
 
 <div class="product-form">
   {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
 
     <select name="id">
       {% for variant in product.variants %}
