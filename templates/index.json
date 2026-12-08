@@ -11,12 +11,25 @@
   "sections": {
     "main": {
       "type": "hero",
-      "settings": {}
+      "settings": {
+        "image": "shopify://shop_images/fashionable-man-by-textured-wall.jpg",
+        "heading": "New season, new style",
+        "text": "Discover this season's collection.",
+        "button_label": "Shop now",
+        "button_link": "shopify://collections/all"
+      }
     },
     "featured": {
       "type": "featured-products",
-      "settings": {}
+      "settings": {
+        "heading": "Featured products",
+        "collection": "new-arrivals",
+        "products_to_show": 4
+      }
     }
   },
-  "order": ["main", "featured"]
+  "order": [
+    "main",
+    "featured"
+  ]
 }

@@ -8,5 +8,11 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "type_primary_font": "jost_n4",
+    "background_color": "#FAFAF7",
+    "foreground_color": "#111111",
+    "input_corner_radius": 0,
+    "content_for_index": []
+  }
 }
