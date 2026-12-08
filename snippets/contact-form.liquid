@@ -1,0 +1,36 @@
+<div class="contact-form">
+  {% form 'contact' %}
+    {% if form.posted_successfully? %}
+      <p role="status">Thanks! We'll get back to you soon.</p>
+    {% endif %}
+    {% if form.errors %}
+      <div role="alert">{{ form.errors | default_errors }}</div>
+    {% endif %}
+
+    <label for="ContactName">Name</label>
+    <input id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+
+    <label for="ContactEmail">Email</label>
+    <input id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+
+    <label for="ContactMessage">Message</label>
+    <textarea id="ContactMessage" name="contact[body]" rows="5" required>{{ form.body }}</textarea>
+
+    <button type="submit">Send</button>
+  {% endform %}
+</div>
+
+{% stylesheet %}
+  .contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin-top: 2rem;
+  }
+
+  .contact-form textarea {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid currentColor;
+  }
+{% endstylesheet %}
