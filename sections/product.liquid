@@ -1,53 +1,83 @@
 {% assign current_variant = product.selected_or_first_available_variant %}
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
+<div class="product">
+  <div class="product-images">
+    {% for image in product.images %}
+      {% render 'image', class: 'product-image', image: image %}
+    {% endfor %}
+  </div>
+
+  <div class="product-info">
+    <h1>{{ product.title }}</h1>
+    <p>{{ current_variant.price | money }}</p>
+    <div>{{ product.description }}</div>
+  </div>
+
+  <div class="product-form">
+    {% form 'product', product %}
+      {% if product.has_only_default_variant %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {% else %}
+        <label for="Variant-{{ section.id }}">Variant</label>
+        <select id="Variant-{{ section.id }}" name="id">
+          {% for variant in product.variants %}
+            <option
+              value="{{ variant.id }}"
+              {% if variant == current_variant %}
+                selected
+              {% endif -%}
+              {% unless variant.available %}
+                disabled
+              {% endunless %}
+            >
+              {{ variant.title }} - {{ variant.price | money }}
+            </option>
+          {% endfor %}
+        </select>
+      {% endif %}
+
+      <label for="Quantity-{{ section.id }}">Quantity</label>
+      <input id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" value="1">
+
+      <button
+        type="submit"
+        {% unless current_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
+      </button>
+    {% endform %}
+  </div>
 </div>
 
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ current_variant.price | money }}</p>
-  <div>{{ product.description }}</div>
-</div>
+{% stylesheet %}
+  .product {
+    display: grid;
+    gap: 2rem;
+  }
 
-<div class="product-form">
-  {% form 'product', product %}
-    {% if product.has_only_default_variant %}
-      <input type="hidden" name="id" value="{{ current_variant.id }}">
-    {% else %}
-      <label for="Variant-{{ section.id }}">Variant</label>
-      <select id="Variant-{{ section.id }}" name="id">
-        {% for variant in product.variants %}
-          <option
-            value="{{ variant.id }}"
-            {% if variant == current_variant %}
-              selected
-            {% endif -%}
-            {% unless variant.available %}
-              disabled
-            {% endunless %}
-          >
-            {{ variant.title }} - {{ variant.price | money }}
-          </option>
-        {% endfor %}
-      </select>
-    {% endif %}
+  .product-images {
+    display: grid;
+    gap: 1rem;
+  }
 
-    <label for="Quantity-{{ section.id }}">Quantity</label>
-    <input id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" value="1">
-
-    <button
-      type="submit"
-      {% unless current_variant.available %}
-        disabled
-      {% endunless %}
-    >
-      {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
-    </button>
-  {% endform %}
-</div>
+  .product-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 20rem;
+  }
+  @media (min-width: 768px) {
+    .product {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    .product-images {
+      grid-row: span 2;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
