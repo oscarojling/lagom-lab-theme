@@ -35,11 +35,17 @@
       </select>
     {% endif %}
 
-    <label for="Quantity-{{ section.id }}">Antal</label>
+    <label for="Quantity-{{ section.id }}">Quantity</label>
     <input id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" value="1">
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
+    <button
+      type="submit"
+      {% unless current_variant.available %}
+        disabled
+      {% endunless %}
+    >
+      {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
+    </button>
   {% endform %}
 </div>
 
