@@ -31,7 +31,14 @@
           </td>
           <td>
             <label for="Quantity-{{ item.key }}">Quantity</label>
-            <input id="Quantity-{{ item.key }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+            <input
+              id="Quantity-{{ item.key }}"
+              class="cart__quantity"
+              type="number"
+              name="updates[]"
+              value="{{ item.quantity }}"
+              min="0"
+            >
           </td>
           <td>
             {{ item.final_line_price | money }}
@@ -80,6 +87,21 @@
     align-items: flex-end;
     gap: 0.5rem;
     margin-top: 1.5rem;
+  }
+
+  .cart .image {
+    width: 5rem;
+  }
+
+  .cart__quantity {
+    width: 4.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .cart th,
+    .cart td {
+      padding: 0.75rem 0.25rem;
+    }
   }
 {% endstylesheet %}
 
