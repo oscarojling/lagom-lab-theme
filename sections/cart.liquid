@@ -33,7 +33,11 @@
       {% endfor %}
     </table>
 
-    <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
+    <p>Subtotal: {{ cart.total_price | money }}</p>
+    <p>Taxes and shipping calculated at checkout.</p>
+
+    <button type="submit">Update cart</button>
+    <button type="submit" name="checkout">Check out</button>
   </form>
 {% else %}
   <p>Your cart is empty.</p>
