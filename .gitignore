@@ -8,6 +8,7 @@
 ehthumbs.db
 Thumbs.db
 node_modules/
+.env
 
 # Shopify CLI files
 .shopify/
@@ -15,3 +16,10 @@ node_modules/
 ## Release files
 release
 *.zip
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
