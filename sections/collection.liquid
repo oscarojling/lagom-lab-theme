@@ -7,6 +7,30 @@
 
 <h1>{{ collection.title }}</h1>
 
+{% for link in linklists['main-menu'].links %}
+  {% if link.links.size > 0 %}
+    <nav class="collection-nav" aria-label="Categories">
+      <a
+        href="{{ link.url }}"
+        {% if link.current %}
+          aria-current="page"
+        {% endif %}
+        >All products</a
+      >
+      {% for child in link.links %}
+        <a
+          href="{{ child.url }}"
+          {% if child.current %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- child.title -}}
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+{% endfor %}
+
 <div class="collection-products">
   {% paginate collection.products by 20 %}
     {% for product in collection.products %}
@@ -22,6 +46,25 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 2rem 1rem;
+  }
+
+  .collection-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-block: 1rem 2rem;
+  }
+
+  .collection-nav a {
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+  }
+
+  .collection-nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
   }
 {% endstylesheet %}
 
