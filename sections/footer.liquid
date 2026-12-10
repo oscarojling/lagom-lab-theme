@@ -1,39 +1,60 @@
-<footer>
-  <div class="footer__copyright">
-    &copy;
-    {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
+<footer class="footer">
+  <div class="footer__brand">
+    <p class="footer__name">{{ shop.name }}</p>
+    <p>
+      &copy; {{ 'now' | date: '%Y' }}
+      {{ shop.name }}
+    </p>
   </div>
 
-  <div class="footer__links">
+  <nav class="footer__links" aria-label="Footer">
     {% for link in section.settings.menu.links %}
       {{ link.title | link_to: link.url }}
     {% endfor %}
-  </div>
+  </nav>
 
-  <div class="footer__payment">
-    {% if section.settings.show_payment_icons %}
+  {% if section.settings.show_payment_icons %}
+    <div class="footer__payment">
       {% for type in shop.enabled_payment_types %}
         {{ type | payment_type_svg_tag }}
       {% endfor %}
-    {% endif %}
-  </div>
+    </div>
+  {% endif %}
 </footer>
 
 {% stylesheet %}
-  footer {
+  .footer {
     display: flex;
-    justify-content: space-between;
-    margin-top: 2rem;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 4rem;
+    padding-block: 3rem;
+    border-top: 1px solid rgb(0 0 0 / 0.08);
+    font-size: 1rem;
   }
-  footer a {
-    text-decoration: none;
+  .footer a {
     color: var(--color-foreground);
+    text-decoration: none;
   }
-  footer .footer__links,
-  footer .footer__payment {
+
+  .footer__name {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .footer__links,
+  .footer__payment {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
   }
 {% endstylesheet %}
 
