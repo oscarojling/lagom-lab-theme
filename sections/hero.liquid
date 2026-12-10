@@ -1,4 +1,4 @@
-<div class="hero fullwidth">
+<div class="hero full-width">
   {% if section.settings.image %}
     {{
       section.settings.image
@@ -20,12 +20,12 @@
 
 {% stylesheet %}
   .hero {
+    color: var(--color-background);
     position: relative;
     display: grid;
-    align-items: center;
-    min-height: 60vh;
-    padding: 4rem var(--page-margin);
-    background-color: rgb(0 0 0 / 0.05);
+    align-items: end;
+    min-height: 80vh;
+    padding: 3rem var(--page-margin);
   }
 
   .hero__image {
@@ -38,21 +38,17 @@
 
   .hero__content {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    justify-items: start;
     gap: 1rem;
     max-width: 32rem;
-    padding: 2rem;
-    background-color: var(--color-background);
   }
 
   .hero__button {
+    color: var(--color-foreground);
     padding: 0.75rem 1.5rem;
-    background-color: var(--color-foreground);
-    color: var(--color-background);
+    background-color: var(--color-background);
     text-decoration: none;
-    border-radius: var(--style-border-radius-inputs);
   }
 {% endstylesheet %}
 
