@@ -1,9 +1,9 @@
-<header>
+<header class="header">
   <h2 class="header__title">
     {{ shop.name | link_to: routes.root_url }}
   </h2>
 
-  <nav class="header__menu">
+  <nav class="header__menu" aria-label="Main menu">
     {% for link in section.settings.menu.links %}
       {{ link.title | link_to: link.url }}
     {% endfor %}
@@ -25,30 +25,55 @@
 </header>
 
 {% stylesheet %}
-  header {
-    height: 5rem;
-    display: flex;
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'title icons' 'menu menu';
     align-items: center;
-    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid rgb(0 0 0 / 0.08);
   }
-  header a {
+  .header a {
     position: relative;
     text-decoration: none;
     color: var(--color-foreground);
   }
-  header a sup {
+  .header a sup {
     position: absolute;
     left: 100%;
-    overflow: hidden;
-    max-width: var(--page-margin);
   }
-  header svg {
-    width: 2rem;
+
+  .header svg {
+    width: 1.5rem;
   }
-  header .header__menu,
-  header .header__icons {
+
+  .header__title {
+    grid-area: title;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .header__menu {
+    grid-area: menu;
     display: flex;
     gap: 1rem;
+  }
+
+  .header__icons{
+    grid-area: icons;
+    display: flex;
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .header {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'title menu icons';
+    }
+    .header__menu {
+      justify-content: center;
+    }
   }
 {% endstylesheet %}
 
