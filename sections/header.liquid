@@ -5,7 +5,14 @@
 
   <nav class="header__menu" aria-label="Main menu">
     {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
+      <a
+        href="{{ link.url }}"
+        {% if link.current %}
+          aria-current="page"
+        {% endif %}
+      >
+        {{ link.title }}
+      </a>
     {% endfor %}
   </nav>
 
@@ -61,7 +68,12 @@
     gap: 1rem;
   }
 
-  .header__icons{
+  .header__menu a[aria-current="page"]{
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
+
+  .header__icons {
     grid-area: icons;
     display: flex;
     gap: 1rem;
