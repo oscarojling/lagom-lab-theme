@@ -2,9 +2,11 @@
 
 <div class="product">
   <div class="product-images">
-    {% for image in product.images %}
-      {% render 'image', class: 'product-image', image: image %}
-    {% endfor %}
+    <div class="product-gallery" role="region" aria-label="Product images" tabindex="0">
+      {% for image in product.images %}
+        {% render 'image', class: 'product-gallery__slide', image: image %}
+      {% endfor %}
+    </div>
   </div>
 
   <div class="product-info">
@@ -68,6 +70,17 @@
     gap: 0.5rem;
     max-width: 20rem;
   }
+
+  .product-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .product-gallery__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
   @media (min-width: 768px) {
     .product {
       grid-template-columns: 1fr 1fr;
@@ -76,6 +89,11 @@
     }
     .product-images {
       grid-row: span 2;
+    }
+    .product-gallery {
+      display: grid;
+      gap: 1rem;
+      overflow: visible;
     }
   }
 {% endstylesheet %}
