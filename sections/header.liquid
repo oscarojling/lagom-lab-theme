@@ -37,9 +37,9 @@
     grid-template-columns: 1fr auto;
     grid-template-areas: 'title icons' 'menu menu';
     align-items: center;
-    gap: 0.75rem 1rem;
+    gap: 1rem;
     padding-block: 1rem;
-    border-bottom: 1px solid rgb(0 0 0 / 0.08);
+    border-bottom: 1px solid var(--color-border);
   }
   .header a {
     position: relative;
@@ -66,11 +66,6 @@
     grid-area: menu;
     display: flex;
     gap: 1rem;
-  }
-
-  .header__menu a[aria-current="page"]{
-    text-decoration: underline;
-    text-underline-offset: 0.4em;
   }
 
   .header__icons {
