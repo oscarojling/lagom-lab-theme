@@ -14,10 +14,6 @@ body {
   line-height: 1.6;
 }
 
-html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
-  overflow: hidden;
-}
-
 img,
 picture,
 video,
@@ -38,11 +34,6 @@ select {
 select {
   background-color: var(--color-background);
   color: currentcolor;
-}
-
-dialog {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
 }
 
 p {
@@ -159,7 +150,8 @@ button {
   color: var(--color-background);
 }
 
-button:disabled {
+button:disabled,
+button:disabled:hover {
   opacity: 0.4;
   cursor: not-allowed;
 }
