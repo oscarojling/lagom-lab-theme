@@ -118,6 +118,10 @@ main {
   padding-block: 2rem;
 }
 
+main:has(.hero) {
+  padding-top: 0.5rem;
+}
+
 h1,
 h2,
 h3 {
